@@ -16,40 +16,23 @@ public class Elevator{
 		return floor;
 	}
 	
-	public int getHunger(){
-		if (hunger <= 0) return 0;
-		if (hunger >= 10) return 10;
-		return hunger;
-	}
-	
-	public int getHappiness(){
-		if (happiness <= 0) return 0;
-		if (happiness >= 10) return 10;
-		return happiness;
+	public int getFloorsTravelled(){
+		return traval;
 	}
 	
 	public String toString(){
-		return name+" (hunger " +hunger+", happiness "+happiness+")";
+		return "Floor "+floor+" of "+top;
 	}
-	
-	public void feed(){
-		hunger -= 3;
-		if (hunger <= 0) hunger = 0;
-		if (hunger >= 10) hunger = 10;
-	}
-	
-	public void play(){
-		hunger += 1;
-		if (hunger <= 0) hunger = 0;
-		if (hunger >= 10) hunger = 10;
-		happiness += 2;
-		if (happiness <= 0) happiness = 0;
-		if (happiness >= 10) happiness = 10;
-	}
-	
-	
-	public boolean isHappy(){
-		if (happiness>7 && hunger<=4) return true;
+
+	public boolean goTo(int fl){
+		if (fl <= top&&fl != floor){
+			traval += Math.abs(floor-fl);
+			floor = fl;
+			return true;
+		}
 		else return false;
+		
 	}
+	
+	
 }
