@@ -15,6 +15,7 @@ public class TestDuration {
         Duration a = new Duration(3600);
         Duration b = new Duration(0, 60, 0);
         System.out.println(a.equals(b));
+        System.out.println(a.equals(b));
         System.out.println(a == b);
     }
 }
